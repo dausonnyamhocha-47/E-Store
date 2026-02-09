@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - E-Store</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">📱 E-Store</a>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <div class="nav-auth" id="navAuth">
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="register.html" class="nav-link">Register</a>
+                </div>
+                <div class="nav-user" id="navUser" style="display: none;">
+                    <a href="cart.html" class="nav-link">🛒 Cart <span id="cartCount">0</span></a>
+                    <a href="orders.html" class="nav-link">Orders</a>
+                    <a href="profile.html" class="nav-link">Profile</a>
+                    <button onclick="logout()" class="nav-link logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="mainContent">
+        <section class="products-section">
+            <div class="container products-container">
+                <!-- Sidebar Filters -->
+                <div class="sidebar">
+                    <h3>Filters</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <div id="categoriesFilter">
+                            <!-- Categories loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <div class="price-filter">
+                            <input type="number" id="minPrice" placeholder="Min Price" class="filter-input">
+                            <input type="number" id="maxPrice" placeholder="Max Price" class="filter-input">
+                            <button onclick="applyFilters()" class="btn btn-secondary">Apply</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Sort By</h4>
+                        <select id="sortBy" onchange="applyFilters()" class="filter-input">
+                            <option value="">Default</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                        </select>
+                    </div>
+
+                    <button onclick="clearFilters()" class="btn btn-secondary btn-block">Clear Filters</button>
+                </div>
+
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search products..." class="search-input">
+                        <button onclick="searchProducts()" class="btn btn-primary">Search</button>
+                    </div>
+
+                    <div id="productsGrid" class="products-grid">
+                        <!-- Products loaded here -->
+                    </div>
+
+                    <div id="pagination" class="pagination">
+                        <!-- Pagination controls -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 E-Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

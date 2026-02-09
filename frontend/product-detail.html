@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - E-Store</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">📱 E-Store</a>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <div class="nav-auth" id="navAuth">
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="register.html" class="nav-link">Register</a>
+                </div>
+                <div class="nav-user" id="navUser" style="display: none;">
+                    <a href="cart.html" class="nav-link">🛒 Cart <span id="cartCount">0</span></a>
+                    <a href="orders.html" class="nav-link">Orders</a>
+                    <a href="profile.html" class="nav-link">Profile</a>
+                    <button onclick="logout()" class="nav-link logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="mainContent">
+        <section class="product-detail-section">
+            <div class="container">
+                <a href="products.html" class="back-link">← Back to Products</a>
+                
+                <div class="product-detail">
+                    <div class="product-image">
+                        <img id="productImage" src="" alt="Product">
+                    </div>
+
+                    <div class="product-info">
+                        <h1 id="productName"></h1>
+                        <div class="product-rating">
+                            <span id="productRating">★★★★★</span>
+                            <span id="reviewCount">(0 reviews)</span>
+                        </div>
+
+                        <p id="productDescription" class="product-description"></p>
+
+                        <div class="product-details">
+                            <p><strong>Brand:</strong> <span id="productBrand">-</span></p>
+                            <p><strong>SKU:</strong> <span id="productSku">-</span></p>
+                            <p><strong>Stock:</strong> <span id="productStock">-</span></p>
+                        </div>
+
+                        <div class="product-price">
+                            <h2 id="productPrice">$0.00</h2>
+                        </div>
+
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button onclick="decreaseQuantity()">-</button>
+                                <input type="number" id="quantity" value="1" min="1" readonly>
+                                <button onclick="increaseQuantity()">+</button>
+                            </div>
+                            <button onclick="addToCart()" class="btn btn-primary btn-large">Add to Cart</button>
+                        </div>
+
+                        <div id="productMessage" class="message"></div>
+                    </div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="reviews-section">
+                    <h3>Customer Reviews</h3>
+                    <div id="reviewsList" class="reviews-list">
+                        <!-- Reviews loaded here -->
+                    </div>
+
+                    <!-- Add Review Form (for logged in users) -->
+                    <div id="addReviewForm" style="display: none;">
+                        <h4>Write a Review</h4>
+                        <form id="reviewForm">
+                            <div class="form-group">
+                                <label for="rating">Rating *</label>
+                                <select id="rating" name="rating" required>
+                                    <option value="">Select rating</option>
+                                    <option value="5">★★★★★ Excellent</option>
+                                    <option value="4">★★★★☆ Good</option>
+                                    <option value="3">★★★☆☆ Average</option>
+                                    <option value="2">★★☆☆☆ Poor</option>
+                                    <option value="1">★☆☆☆☆ Bad</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewTitle">Title *</label>
+                                <input type="text" id="reviewTitle" name="reviewTitle" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewText">Review *</label>
+                                <textarea id="reviewText" name="reviewText" rows="5" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 E-Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>
